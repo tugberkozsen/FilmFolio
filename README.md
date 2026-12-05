@@ -1,36 +1,30 @@
-# FilmFolio 🎬
+# FilmFolio
 
-FilmFolio is a comprehensive movie library and management application built with **ASP.NET Core 7 MVC** and **Entity Framework Core**. The project follows the **Repository Pattern** to ensure a clean, maintainable, and scalable architecture.
+A movie library web app built with ASP.NET Core MVC. Team project (5 people); I worked on the web development and UI design, and on the project documentation and reports.
 
-## 🚀 Features
+## Features
 
-* **User Authentication:** Secure login, registration, and email confirmation powered by ASP.NET Core Identity.
-* **Movie & Genre Management:** Structured relational database design for managing movies and their associated genres.
-* **User Interactions:** * Users can add movies to their Favorites list.
-    * Integrated Comment system for user reviews and discussions.
-* **Architecture:** Clean separation of data access using the Repository Pattern (`IMovieRepository`, `IMovieGenreRepository`, `IFavoriteRepository`, `ICommentRepository`).
-* **Dependency Injection:** Built-in DI container utilized for all repositories and services.
+- Register / log in with ASP.NET Core Identity (email confirmation included)
+- Two roles: **Admin** manages movies and genres, **User** can comment and rate
+- Movie pages with poster, details, comments and an average rating computed from user ratings
+- Favorites list for each user
 
-## 🛠️ Technologies Used
+## Tech
 
-* **Framework:** .NET 7.0 
-* **Web:** ASP.NET Core MVC & Razor Pages
-* **ORM:** Entity Framework Core 7.0.13
-* **Database:** SQL Server
-* **Security:** ASP.NET Core Identity (with UI)
-* **Frontend:** HTML5, CSS3, Bootstrap 5, jQuery
+- ASP.NET Core 7 MVC + Razor Pages (Identity UI)
+- Entity Framework Core 7, SQL Server, code-first migrations
+- Repository pattern for data access (`IMovieRepository`, `IMovieGenreRepository`, `IFavoriteRepository`, `ICommentRepository`), registered through the built-in DI container
+- Bootstrap 5, jQuery
 
-## ⚙️ Getting Started
+## Running locally
 
-To get a local copy up and running, follow these simple steps.
+You need the .NET 7 SDK and SQL Server (LocalDB that comes with Visual Studio is enough).
 
-### Prerequisites
-* [.NET 7.0 SDK](https://dotnet.microsoft.com/download/dotnet/7.0)
-* SQL Server (Express or Developer edition)
-* Visual Studio 2022 (Recommended)
+```
+git clone https://github.com/tugberkozsen/FilmFolio.git
+cd FilmFolio
+dotnet ef database update
+dotnet run
+```
 
-### Installation
-
-1. **Clone the repo**
-   ```sh
-   git clone [https://github.com/tugberkozsen/FilmFolio.git](https://github.com/tugberkozsen/FilmFolio.git)
+If you're not using LocalDB, change `ConnectionStrings:DefaultConnection` in `appsettings.json`. `dotnet ef` needs the EF tools (`dotnet tool install --global dotnet-ef`).
