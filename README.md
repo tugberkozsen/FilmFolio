@@ -1,6 +1,6 @@
 # FilmFolio
 
-A movie library web app built with ASP.NET Core MVC, made as our B.Sc. graduation project at Atılım University (2024). Team project (5 people); I worked on the web development and UI design, and on the project documentation and reports.
+A movie library web app built with ASP.NET Core MVC, made as our B.Sc. graduation project at Atılım University (2024).
 
 ## Features
 
