@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace FilmFolio.Controllers
 {
-    [Authorize(Roles = UserRoles.Role_Admin)]//authorize
+    [Authorize(Roles = UserRoles.Role_Admin)]
     public class MovieGenreController : Controller
     {
         private readonly IMovieGenreRepository _movieGenreRepo;

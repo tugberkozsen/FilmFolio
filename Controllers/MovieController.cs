@@ -12,7 +12,7 @@ namespace FilmFolio.Controllers
         private readonly IMovieGenreRepository _movieGenreRepo;
         public readonly IWebHostEnvironment _webHostEnvironment;
 
-        public MovieController(IMovieRepository context, IMovieGenreRepository movieGenreRepo, IWebHostEnvironment webHostEnvironment) //10 ve 15.satırla kitap türü interfaceini inherit ediyo
+        public MovieController(IMovieRepository context, IMovieGenreRepository movieGenreRepo, IWebHostEnvironment webHostEnvironment)
         {
             _movieRepo = context;
             _movieGenreRepo = movieGenreRepo;
@@ -23,19 +23,17 @@ namespace FilmFolio.Controllers
             List<Movie> objMovieList = _movieRepo.GetAll(includeProps:"Genre").ToList();
             if (!string.IsNullOrEmpty(searchTerm))
             {
-                // If search term is provided, filter movies by name
                 objMovieList = _movieRepo.GetList(m => m.MovieName.Contains(searchTerm), includeProps: "Genre").ToList();
             }
             else
             {
-                // If no search term, get all movies
                 objMovieList = _movieRepo.GetAll(includeProps: "Genre").ToList();
             }
 
             return View(objMovieList);
         }
     
-        [Authorize(Roles = UserRoles.Role_Admin)]//authorize
+        [Authorize(Roles = UserRoles.Role_Admin)]
         public IActionResult MovieAddEdit(int? id)
         {
             IEnumerable<SelectListItem> MovieGenreList = _movieGenreRepo.GetAll().Select(u => new SelectListItem
@@ -47,12 +45,10 @@ namespace FilmFolio.Controllers
 
             if(id==null || id == 0)
             {
-                //ADD
                 return View();
             }
             else
             {
-                //UPDATE
                 Movie? movieFF = _movieRepo.Get(u => u.Id == id); //gönderilen idyi nesneye çeviriyo "Movie" tableında o idyi bulup getirir
                 if (movieFF == null)
                 {
@@ -61,7 +57,7 @@ namespace FilmFolio.Controllers
                 return View(movieFF);
             }
         }
-        [Authorize(Roles = UserRoles.Role_Admin)]//authorize
+        [Authorize(Roles = UserRoles.Role_Admin)]
         [HttpPost]
         public IActionResult MovieAddEdit(Movie movie, IFormFile? file)
         {
@@ -95,7 +91,7 @@ namespace FilmFolio.Controllers
             return View();
         }
        
-        [Authorize(Roles = UserRoles.Role_Admin)]//authorize
+        [Authorize(Roles = UserRoles.Role_Admin)]
         public IActionResult DeleteMovie(int? id)
         {
           
@@ -110,7 +106,7 @@ namespace FilmFolio.Controllers
             }
             return View(movieFF);
         }
-        [Authorize(Roles = UserRoles.Role_Admin)]//authorize
+        [Authorize(Roles = UserRoles.Role_Admin)]
         [HttpPost,ActionName ("DeleteMovie")]
         public IActionResult DeleteMoviePOST(int? id)
         {

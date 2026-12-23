@@ -11,7 +11,7 @@ namespace FilmFolio.Controllers
         private readonly IMovieRepository _movieRepo;//foreign key ilişkisi nerdeyse onu yazıyoruz kitapidyi movierep ten çekiyo
         public readonly IWebHostEnvironment _webHostEnvironment;
 
-        public FavoriteController(IFavoriteRepository favoriteRepo, IMovieRepository movieRepo, IWebHostEnvironment webHostEnvironment) //10 ve 15.satırla kitap türü interfaceini inherit ediyo
+        public FavoriteController(IFavoriteRepository favoriteRepo, IMovieRepository movieRepo, IWebHostEnvironment webHostEnvironment)
         {
             _favoriteRepo = favoriteRepo;
             _movieRepo = movieRepo;
@@ -34,12 +34,10 @@ namespace FilmFolio.Controllers
 
             if(id==null || id == 0)
             {
-                //ADD
                 return View();
             }
             else
             {
-                //UPDATE
                 Favorite? favoriteFF = _favoriteRepo.Get(u => u.Id == id); //gönderilen idyi nesneye çeviriyo "Movie" tableında o idyi bulup getirir
                 if (favoriteFF == null)
                 {

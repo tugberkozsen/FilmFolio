@@ -14,10 +14,10 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(buil
 builder.Services.AddIdentity<IdentityUser, IdentityRole>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<AppDbContext>().AddDefaultTokenProviders();
 builder.Services.AddRazorPages();
 
-//her yeni repo a��ld���nda nesnenin olu�turulmas� i�in bu yap�lar kullan�l�yor her seferinde new bilmemne objesi olu�turmamak i�in
-builder.Services.AddScoped<IMovieGenreRepository, MovieGenreRepository>();//_movieGenreRepoyu olu�turuyo
+// Her yeni repository buraya ekleniyor, böylece nesneyi her seferinde new ile oluşturmak gerekmiyor
+builder.Services.AddScoped<IMovieGenreRepository, MovieGenreRepository>();
 
-builder.Services.AddScoped<IMovieRepository, MovieRepository>(); //_movieRepoyu olu�turuyo
+builder.Services.AddScoped<IMovieRepository, MovieRepository>();
 
 builder.Services.AddScoped<IFavoriteRepository, FavoriteRepository>();
 
